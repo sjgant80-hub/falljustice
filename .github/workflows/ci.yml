@@ -34,6 +34,13 @@ jobs:
             node -e "const b=require('fs').readFileSync('$f.gate.out','utf8');const j=JSON.parse(b.slice(b.indexOf('{'),b.lastIndexOf('}')+1));if(j.clean!==true||j.capped!==false||j.ignored.length){console.error('GATE NOT CLEAN: $f');process.exit(1)}console.log('CLEAN '+j.killed+'/'+j.total+' — $f')"
           done
 
+      # The estate genome's birth-check judge is the citation checker itself (genome/cell.mjs over cite.mjs): gated
+      # the same way, CLEAN with nothing excused.
+      - name: witness v0.6 — genome/cell.mjs must be CLEAN
+        run: |
+          node /tmp/witness6/witness.mjs mutate genome/cell.mjs --cap 100000 --timeout 60000 --test node --test genome.test.mjs | tee genome.out
+          node -e "const j=JSON.parse(require('fs').readFileSync('genome.out','utf8'));if(j.clean!==true||j.capped!==false||j.ignored.length){console.error('GATE NOT CLEAN: genome/cell.mjs');process.exit(1)}console.log('CLEAN '+j.killed+'/'+j.total+' — genome/cell.mjs')"
+
       # ⚑ The rule this tool prints in every answer must stay in the code, not just the prose.
       - name: the working-day rule is computed, not merely claimed
         run: |

@@ -1,0 +1,51 @@
+{
+  "genome": "1",
+  "name": "falljustice",
+  "kind": "repo",
+  "purpose": "Helps a person with no lawyer draft a Letter Before Action on the correct modern statute, and checks the law any letter cites against a hand-verified table. Not legal advice; local and encrypted.",
+  "lane": {
+    "id": "letter-citation-check",
+    "accepts": "the text of a letter or passage that cites law, to check every citation against the hand-verified table",
+    "refuses": "a request for legal advice or a prediction of the outcome: that is not a text to check, and this tool is not a lawyer"
+  },
+  "interface": {
+    "in": "{text}: the letter or passage; to judge, a claim: vouched, unvouched, pseudo-law or none",
+    "out": "each citation read from the text with whether the verified table vouches for it, the pseudo-law flag, the scope notice"
+  },
+  "judge": {
+    "what": "a claimed verdict on a letter's citations is right when falljustice's own checkLetter() gives the same verdict: it vouches only for the hand-verified table and flags pseudo-law first",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "text": "CRA 2015 s.9 and CRA 2015 s.99.",
+        "claim": "unvouched"
+      },
+      "bad": {
+        "text": "CRA 2015 s.9 and CRA 2015 s.99.",
+        "claim": "vouched"
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "text": "Under the Consumer Rights Act 2015, s.9 and section 24 of the Consumer Rights Act 2015."
+    },
+    "outOfLane": {
+      "question": "Will I win if I take the shop to court?"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/falljustice",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-11-21"
+  }
+}

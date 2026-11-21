@@ -2,6 +2,8 @@
 
 **Live:** [sjgant80-hub.github.io/falljustice](https://sjgant80-hub.github.io/falljustice/)
 
+This repository is a cell of the [estate genome](https://sjgant80-hub.github.io/estate-genome/): its `seed.json` and `genome/` hooks pass the four-trait birth check on every push.
+
 > *"To no one will we sell, to no one will we deny or delay right or justice."* — Magna Carta, 1215.
 
 An offline, single-file tool that helps an ordinary person draft a **Letter Before Action** on the
