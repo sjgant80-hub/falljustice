@@ -41,3 +41,8 @@ test('house: the warning "not legal advice and not a solicitor" is in view, befo
   let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
   assert.match(open, /<div class="warn reveal" id="not-advice">[\s\S]*?not legal advice and not a solicitor/);
 });
+test('house: the page does not call the optional helper always local (it can be a provider, with the user’s own key)', () => {
+  const t = flat(html);
+  assert.doesNotMatch(t, /optional local helper/);
+  assert.ok(t.includes('It runs on your device, or on an AI provider if you give it your own key.'));
+});

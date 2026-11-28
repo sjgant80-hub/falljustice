@@ -105,6 +105,8 @@ a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);
 .tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
 .tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
 .tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
 @keyframes breathe{50%{opacity:.55}}
 
 /* THE GLASS: it runs here, on the visitor's own device */
@@ -1209,7 +1211,7 @@ ul.walk li{margin:.4em 0}
     <h1>Write the first letter yourself. <em>On the law a court uses.</em></h1>
     <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, and it checks every law it cites.</p>
   </div>
-  <p class="facet" id="facet" aria-live="polite">128 checks · 4 files broken on purpose on every change · point at the crystal</p>
+  <p class="facet" id="facet" aria-live="polite">129 checks · 4 files broken on purpose on every change · point at the crystal</p>
 </header>
 
 <section class="pad" id="receipts">
@@ -1220,7 +1222,7 @@ ul.walk li{margin:.4em 0}
   out. It cites the real modern statute a court actually enforces.</p><p>AES-GCM 256 · your device only · no cloud · no tracking.</p></div>
     <p class="kline reveal" style="margin-top:22px">Measured, not claimed</p>
     <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
-    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">128</span><span class="was" style="font-size:.42em"> checks</span></div><div class="lab">in 8 test files, including the proof of every deadline date. They run on GitHub's machines on every change.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">that decide what the law says and when a right runs out are broken on purpose on every change. 4 breaks may be left, each with a written reason.</div><a class="src" href="witness.deadline.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">129</span><span class="was" style="font-size:.42em"> checks</span></div><div class="lab">in 8 test files, including the proof of every deadline date. They run on GitHub's machines on every change.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">that decide what the law says and when a right runs out are broken on purpose on every change. 4 breaks may be left, each with a written reason.</div><a class="src" href="witness.deadline.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
   </div>
 </section>
 
@@ -1383,7 +1385,7 @@ ul.walk li{margin:.4em 0}
     <p class="kline reveal">How it works</p>
     <h2 class="claim reveal">You tell it what happened. <b>It writes the letter on the right law.</b></h2>
     <ol class="flow reveal">
-      <li><b>1. Your story.</b> You say what happened, in your own words. An optional local helper can sort your words into the form. It adds nothing of its own.</li>
+      <li><b>1. Your story.</b> You say what happened, in your own words. An optional AI helper can sort your words into the form. It runs on your device, or on an AI provider if you give it your own key. It is told not to invent any law, and you check every field it fills.</li>
       <li><b>2. The right law.</b> It picks the current law for your kind of dispute, such as the Consumer Rights Act 2015. It refuses made-up legal arguments that courts throw out.</li>
       <li><b>3. Checked citations.</b> Every law the letter cites is checked against a table checked by hand. Anything it cannot vouch for is marked.</li>
       <li><b>4. The dates.</b> It works out the deadline, and moves it to the next working day when it falls on a weekend or holiday.</li>

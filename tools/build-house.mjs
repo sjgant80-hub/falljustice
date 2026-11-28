@@ -166,7 +166,7 @@ ${workspace}</div></details></div></div>
     <p class="kline reveal">How it works</p>
     <h2 class="claim reveal">You tell it what happened. <b>It writes the letter on the right law.</b></h2>
     <ol class="flow reveal">
-      <li><b>1. Your story.</b> You say what happened, in your own words. An optional local helper can sort your words into the form. It adds nothing of its own.</li>
+      <li><b>1. Your story.</b> You say what happened, in your own words. An optional AI helper can sort your words into the form. It runs on your device, or on an AI provider if you give it your own key. It is told not to invent any law, and you check every field it fills.</li>
       <li><b>2. The right law.</b> It picks the current law for your kind of dispute, such as the Consumer Rights Act 2015. It refuses made-up legal arguments that courts throw out.</li>
       <li><b>3. Checked citations.</b> Every law the letter cites is checked against a table checked by hand. Anything it cannot vouch for is marked.</li>
       <li><b>4. The dates.</b> It works out the deadline, and moves it to the next working day when it falls on a weekend or holiday.</li>
