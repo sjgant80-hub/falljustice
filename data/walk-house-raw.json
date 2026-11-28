@@ -1,0 +1,82 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 2,
+ "chars": 8407,
+ "started": "2026-11-28T19:46:50.659Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 217,
+   "reply": "- \"On the law a court uses.\" This statement is vague and could be more specific about which laws are being referred to.\n- \"4 files broken on purpose on every change\" is unclear without context. What exactly are these 4 files, and why are they broken?\n- \"point at the crystal\" is a metaphorical phrase that is unclear in this context and could be replaced with a more direct statement.\n- \"AES-GCM 256 · your device only · no cloud · no tracking.\" While this is clear, it might be helpful to explain what AES-GCM 256 is for those who are not familiar with encryption methods."
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 124,
+   "reply": "- \"The deadlines works out the date a right runs out, moved to the next working day 55 checks · broken on purpose on every change\" - The phrase \"The deadlines works out the date a right runs out, moved to the next working day\" is unclear and seems to be a mix of instructions and a description. It would be clearer if it were separated into a proper sentence or explanation.\n\n- \"The birth check lets the estate check this tool before it is given work 6 checks · broken on purpose on every change\" - \"The birth check lets the estate check this tool before it is given work\" is unclear. It's not clear what \"the estate\" refers to or what the tool is checking for.\n\n- \"For a complex or high-value dispute, take advice from a solicitor or Citizens Advice\" - It would be more convincing if the page provided specific examples of what constitutes a \"complex or high-value dispute\" to help users understand when they should seek professional advice.\n\n- \"The code is open under the MIT licence. It is supplied by AI Native Solutions. Support is agreed per deployment, in each deployment's agreement.\" - It would be more informative if the page provided more details about the support offered, such as the types of support available and the typical response times."
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 146,
+   "reply": "- \"FallJustice · a self-help drafting tool, not legal advice and not a solicitor.\" This statement is unclear about the level of assistance provided. It should specify what kind of support or guidance is available beyond the drafting tool.\n\n- \"4 files broken on purpose on every change · point at the crystal FallJustice · a self-help drafting tool, not legal advice and not a solicitor.\" The phrase \"point at the crystal\" is unclear and does not add any meaningful information.\n\n- \"0 gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.\" This statement is confusing because it mentions \"gate results\" without explaining what the \"gate\" is or why its results are not shown.\n\n- \"The optional local assistant only reshapes your words into the form below — it never sources the law. It is told not to invent any law, and you check every field it fills.\" This statement is unclear about the extent of the assistant's capabilities. It should specify whether the assistant can suggest legal terms or phrases or just reformat the text."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 96,
+   "reply": "- \"The deadlines works out the date a right runs out, moved to the next working day 55 checks · broken on purpose on every change\" - The number 55 checks is unclear and seems excessive. It's not immediately clear what these checks entail or why there are so many.\n\n- \"The evidence keeps your files and notes in order, locked, with a fingerprint each 8 checks\" - The phrase \"with a fingerprint each\" is unclear. It's not clear what kind of fingerprint is being used or what it means in this context.\n\n- \"The cases real decided cases and laws in force, each checked against a public source 7 checks\" - The phrase \"The cases real\" is unclear and appears to be a typo. It should likely be \"The cases are real\" or \"Real cases.\"\n\n- \"- none\" - The section on \"What it does not claim\" and \"What can go wrong\" is clear and straightforward."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 137,
+   "reply": "- \"On the law a court uses.\" This statement is unclear without more context. What specific laws are being referred to, and how do they apply to the letters being drafted?\n\n- \"4 files broken on purpose on every change\" is unclear. What exactly are these 4 files, and how do they relate to the legal checks and the tool's functionality?\n\n- \"0 gate results saved in this repository\" is confusing. What is the \"gate,\" and why are the results not saved? This could be more clearly explained.\n\n- \"The optional local assistant only reshapes your words into the form below — it never sources the law.\" This is a bit vague. It would be helpful to know more about the capabilities and limitations of the local assistant."
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 113,
+   "reply": "- \"The deadlines works out the date a right runs out, moved to the next working day 55 checks · broken on purpose on every change\" - The number of checks (55) is unclear and seems excessive. It's not immediately clear why so many checks are necessary for this function.\n\n- \"The birth check lets the estate check this tool before it is given work 6 checks · broken on purpose on every change\" - The phrase \"lets the estate check this tool\" is unclear. It's not clear what \"the estate\" refers to in this context.\n\n- \"For a complex or high-value dispute, take advice from a solicitor or Citizens Advice\" - It would be more convincing if specific examples of complex or high-value disputes were provided to illustrate when professional advice should be sought.\n\n- \"The code is open under the MIT licence. It is supplied by AI Native Solutions. Support is agreed per deployment, in each deployment's agreement.\" - It would be helpful to know the typical cost or terms for the support agreement, as this is a significant factor for potential users."
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 144,
+   "reply": "- \"On the law a court uses.\" This statement is unclear without more context or explanation of which specific laws are being referred to.\n- \"FallJustice · a self-help drafting tool, not legal advice and not a solicitor.\" This is a disclaimer, but it would be more convincing if it provided examples of when users might need professional legal advice.\n- \"4 files broken on purpose on every change\" is unclear without further explanation of what these files are and how they contribute to the tool's reliability.\n- \"0 gate results saved in this repository\" is confusing because it suggests there are no results, but the tool is described as having multiple checks and tests."
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 94,
+   "reply": "- \"moved to the next working day 55 checks · broken on purpose on every change\" - The meaning of \"55 checks\" is unclear.\n- \"The birth check lets the estate check this tool before it is given work 6 checks · broken on purpose on every change\" - It's not clear what \"the estate\" refers to in this context.\n- \"For a complex or high-value dispute, take advice from a solicitor or Citizens Advice\" - It's unclear what \"the gate's results\" are being referred to here.\n- \"- none\" - The section about what it does not claim and what can go wrong is clear."
+  }
+ ],
+ "finished": "2026-11-28T20:04:41.401Z",
+ "snapshotSha256": "6ffaf5e8d25415773d5149109c909e2606b2d7a61b609ab0f4da5476cd720f4e",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}

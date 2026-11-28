@@ -1,0 +1,66 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "6ffaf5e8d25415773d5149109c909e2606b2d7a61b609ab0f4da5476cd720f4e",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 2,
+ "readings": 8,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"On the law a court uses\": which law? (all four buyers)",
+   "why": "The opening now names one: the Consumer Rights Act 2015, one of the laws the tool offers."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Files broken on purpose on every change\" was unclear (all four buyers).",
+   "why": "It now says those files are tested by planting small mistakes in them on every change, in the receipt, the crystal's caption and the parts list."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"0 gate results saved\": what is the gate?",
+   "why": "The receipt now says the gate is the step that plants those mistakes, and that its counts are not kept here yet."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"55 checks · broken on purpose on every change\" read as one run-on phrase.",
+   "why": "Each part now shows its number of checks and, separately, a tag saying mistakes are planted to test it."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"With a fingerprint each\" was unclear.",
+   "why": "It now says each file has a fingerprint that shows if it is ever changed."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Lets the estate check this tool before it is given work\" was unclear.",
+   "why": "It now says the estate checks this tool does what it says before giving it work."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"Point at the crystal\" was unclear.",
+   "why": "The caption now says: move your pointer over the crystal."
+  },
+  {
+   "outcome": "not changed",
+   "point": "AES-GCM 256 is not explained.",
+   "why": "It is in the old warning, kept word for word; the support panel says in plain words that everything stays locked on your device."
+  },
+  {
+   "outcome": "not changed",
+   "point": "Specific cases where a solicitor is needed.",
+   "why": "The page names the rule it can stand behind: a complex or high-value dispute. It does not give legal advice."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"The cases real decided cases\" reads as one phrase.",
+   "why": "On the page the name and the line are separate; the walk read the page as text."
+  }
+ ]
+}

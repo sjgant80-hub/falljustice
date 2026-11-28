@@ -52,8 +52,8 @@ for (const f of gated) if (!ci.includes(f.replace('.mjs', '')) ) throw new Error
 const ofN = (a, b, cls) => `<span class="${cls}">${a}</span><span class="was" style="font-size:.42em"> ${b}</span>`;
 const receipts = [
   { n: ofN(testsAll, 'checks', 'now'), lab: `in ${testFiles.length + 1} test files, including the proof of every deadline date. They run on GitHub's machines on every change.`, src: 'package.json', what: 'the test command' },
-  { n: ofN(gated.length, 'files', 'now'), lab: `that decide what the law says and when a right runs out are broken on purpose on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.deadline.baseline.json', what: 'the written reasons' },
-  { n: '<span class="wait">0</span>', lab: 'gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
+  { n: ofN(gated.length, 'files', 'now'), lab: `that decide what the law says and when a right runs out are tested by planting small mistakes in them on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.deadline.baseline.json', what: 'the written reasons' },
+  { n: '<span class="wait">0</span>', lab: 'gate results saved in this repository. The gate is the step that plants those mistakes. It runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 
@@ -62,12 +62,12 @@ const PARTS = [
   ['cite.mjs', 'The citation check', 'checks every law a letter cites against a table checked by hand', 'cite.test.mjs', true],
   ['deadline.mjs', 'The deadlines', 'works out the date a right runs out, moved to the next working day', 'deadline.test.mjs', true],
   ['dsar.mjs', 'The data request', 'writes a request for the personal data an organisation holds on you', 'dsar.test.mjs', false],
-  ['evidence.mjs', 'The evidence', 'keeps your files and notes in order, locked, with a fingerprint each', 'evidence.test.mjs', false],
+  ['evidence.mjs', 'The evidence', 'keeps your files and notes in order, locked, each with a fingerprint that shows if it is ever changed', 'evidence.test.mjs', false],
   ['precedents.mjs', 'The cases', 'real decided cases and laws in force, each checked against a public source', 'precedents.test.mjs', false],
-  ['genome/cell.mjs', 'The birth check', 'lets the estate check this tool before it is given work', 'genome.test.mjs', true],
+  ['genome/cell.mjs', 'The birth check', 'lets the estate check this tool does what it says before giving it work', 'genome.test.mjs', true],
 ];
 const n = (t) => (t === 'deadline.test.mjs' ? proofChecks : (tests.find(([f]) => f === t) || [, 0])[1]);
-const rowsHtml = PARTS.map(([file, nm, line, t, g], i) => `<div class="srow" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${n(t)} checks${g ? ' · broken on purpose on every change' : ''}</span></div></div>`).join('');
+const rowsHtml = PARTS.map(([file, nm, line, t, g], i) => `<div class="srow" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${n(t)} checks</span>${g ? '<span class="tag">mistakes planted to test it</span>' : ''}</div></div>`).join('');
 
 const ROLES = [
   ['Someone owed money or a refund', 'Write a proper first letter yourself, on the right law, before you think of court.'],
@@ -124,9 +124,9 @@ ${kitBlock}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Real law, in plain words, on your own device</p>
     <h1>Write the first letter yourself. <em>On the law a court uses.</em></h1>
-    <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, and it checks every law it cites.</p>
+    <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, such as the Consumer Rights Act 2015, and it checks every law it cites.</p>
   </div>
-  <p class="facet" id="facet" aria-live="polite">${testsAll} checks · ${gated.length} files broken on purpose on every change · point at the crystal</p>
+  <p class="facet" id="facet" aria-live="polite">${testsAll} checks · ${gated.length} files tested by planting mistakes · move your pointer over the crystal</p>
 </header>
 
 <section class="pad" id="receipts">
@@ -178,7 +178,7 @@ ${workspace}</div></details></div></div>
 <section class="pad" id="built">
   <div class="wrap">
     <p class="kline reveal">How it is built</p>
-    <h2 class="claim reveal">Small files, one job each. <b>The ones that decide the law are broken on purpose to test them.</b></h2>
+    <h2 class="claim reveal">Small files, one job each. <b>The ones that decide the law are tested by planting mistakes in them.</b></h2>
     <div class="stack reveal">${rowsHtml}</div>
   </div>
 </section>
