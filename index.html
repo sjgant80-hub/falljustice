@@ -1,41 +1,213 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FallJustice · Clause 40 — Letter Before Action</title>
+<meta name="description" content="FallJustice helps you write a Letter Before Action on the right modern law, or a request for your personal data, on your own device. It checks every law it cites. It is not legal advice.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0c0d12;--surface:#15161f;--surface2:#1c1e2a;--border:#2a2c3a;--text:#e6e7ee;--dim:#9296a6;--accent:#c9a227;--accent2:#6c8cff;--green:#4caf50;--red:#e05a4d;--gold:#f0c040;font-family:Georgia,'Times New Roman',serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;padding:1rem;display:flex;flex-direction:column;align-items:center}
-.wrap{width:100%;max-width:44rem}
-h1{font-size:1.6rem;letter-spacing:.02em}
-.sub{color:var(--dim);font-size:.9rem;margin-bottom:.25rem;font-family:system-ui,sans-serif}
-.crest{color:var(--accent);font-size:.8rem;font-family:system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem;margin-bottom:1rem}
-.card h3{font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:.7rem}
-label{display:block;font-size:.78rem;color:var(--dim);margin:.5rem 0 .25rem;font-family:system-ui,sans-serif}
-input,select,textarea{width:100%;padding:.55rem;background:var(--bg);border:1px solid var(--border);border-radius:.35rem;color:var(--text);font-size:.92rem;font-family:system-ui,sans-serif}
-textarea{min-height:5rem;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2)}
-button{padding:.55rem 1rem;background:var(--accent2);color:#fff;border:none;border-radius:.35rem;cursor:pointer;font-size:.85rem;font-family:system-ui,sans-serif;margin:.35rem .35rem 0 0}
-button:hover{opacity:.9}
-button.gold{background:var(--accent);color:#1a1400}
-button.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
-button.danger{background:var(--red)}
-.row{display:flex;gap:.6rem}.row>div{flex:1}
-.status{padding:.5rem .6rem;border-radius:.35rem;font-size:.82rem;margin-top:.5rem;font-family:system-ui,sans-serif}
-.status.ok{background:#16281a;color:var(--green)}.status.err{background:#2a1614;color:var(--red)}.status.warn{background:#2a2410;color:var(--gold)}
-.letter{white-space:pre-wrap;background:#faf8f2;color:#1a1a1a;padding:1.4rem;border-radius:.35rem;font-family:'Times New Roman',Georgia,serif;font-size:.95rem;line-height:1.5;margin-top:.6rem}
-.scope{font-size:.76rem;color:var(--dim);font-family:system-ui,sans-serif;line-height:1.5;border-left:2px solid var(--accent);padding-left:.6rem;margin-top:.5rem}
-table{width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;margin-top:.5rem}
-th,td{padding:.35rem .4rem;border-bottom:1px solid var(--border);text-align:left}
-th{color:var(--dim);font-size:.7rem;text-transform:uppercase}
-.hidden{display:none}
-.pill{display:inline-block;font-size:.7rem;font-family:system-ui,sans-serif;padding:.1rem .45rem;border-radius:1rem;background:var(--surface2);color:var(--dim);margin-left:.4rem}
-footer{margin-top:1.5rem;font-size:.72rem;color:var(--dim);text-align:center;font-family:system-ui,sans-serif;line-height:1.6;padding:1rem;max-width:44rem}
-.drop{border:2px dashed var(--border);border-radius:.4rem;padding:1.2rem;text-align:center;color:var(--dim);cursor:pointer;font-family:system-ui,sans-serif;font-size:.82rem}
-.drop.over{border-color:var(--accent2);color:var(--text)}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only (scope() from the house standard) */
+.legacy{--bg:#0c0d12;--surface:#15161f;--surface2:#1c1e2a;--border:#2a2c3a;--text:#e6e7ee;--dim:#9296a6;--accent:#c9a227;--accent2:#6c8cff;--green:#4caf50;--red:#e05a4d;--gold:#f0c040;font-family:Georgia,'Times New Roman',serif}
+.legacy .wrap{width:100%;max-width:44rem}
+.legacy .sub{color:var(--dim);font-size:.9rem;margin-bottom:.25rem;font-family:system-ui,sans-serif}
+.legacy .crest{color:var(--accent);font-size:.8rem;font-family:system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+.legacy .card{background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem;margin-bottom:1rem}
+.legacy .card h3{font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:.7rem}
+.legacy label{display:block;font-size:.78rem;color:var(--dim);margin:.5rem 0 .25rem;font-family:system-ui,sans-serif}
+.legacy input,.legacy select,.legacy textarea{width:100%;padding:.55rem;background:var(--bg);border:1px solid var(--border);border-radius:.35rem;color:var(--text);font-size:.92rem;font-family:system-ui,sans-serif}
+.legacy textarea{min-height:5rem;resize:vertical}
+.legacy input:focus,.legacy select:focus,.legacy textarea:focus{outline:none;border-color:var(--accent2)}
+.legacy button{padding:.55rem 1rem;background:var(--accent2);color:#fff;border:none;border-radius:.35rem;cursor:pointer;font-size:.85rem;font-family:system-ui,sans-serif;margin:.35rem .35rem 0 0}
+.legacy button:hover{opacity:.9}
+.legacy button.gold{background:var(--accent);color:#1a1400}
+.legacy button.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.legacy button.danger{background:var(--red)}
+.legacy .row{display:flex;gap:.6rem}
+.legacy .row>div{flex:1}
+.legacy .status{padding:.5rem .6rem;border-radius:.35rem;font-size:.82rem;margin-top:.5rem;font-family:system-ui,sans-serif}
+.legacy .status.ok{background:#16281a;color:var(--green)}
+.legacy .status.err{background:#2a1614;color:var(--red)}
+.legacy .status.warn{background:#2a2410;color:var(--gold)}
+.legacy .letter{white-space:pre-wrap;background:#faf8f2;color:#1a1a1a;padding:1.4rem;border-radius:.35rem;font-family:'Times New Roman',Georgia,serif;font-size:.95rem;line-height:1.5;margin-top:.6rem}
+.legacy .scope{font-size:.76rem;color:var(--dim);font-family:system-ui,sans-serif;line-height:1.5;border-left:2px solid var(--accent);padding-left:.6rem;margin-top:.5rem}
+.legacy table{width:100%;border-collapse:collapse;font-size:.8rem;font-family:system-ui,sans-serif;margin-top:.5rem}
+.legacy th,.legacy td{padding:.35rem .4rem;border-bottom:1px solid var(--border);text-align:left}
+.legacy th{color:var(--dim);font-size:.7rem;text-transform:uppercase}
+.legacy .hidden{display:none}
+.legacy .pill{display:inline-block;font-size:.7rem;font-family:system-ui,sans-serif;padding:.1rem .45rem;border-radius:1rem;background:var(--surface2);color:var(--dim);margin-left:.4rem}
+.legacy .drop{border:2px dashed var(--border);border-radius:.4rem;padding:1.2rem;text-align:center;color:var(--dim);cursor:pointer;font-family:system-ui,sans-serif;font-size:.82rem}
+.legacy .drop.over{border-color:var(--accent2);color:var(--text)}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.glass .legacy .card{max-width:none}
+.glass .legacy .was-h1{font-size:1.3rem;margin:4px 0}
+.legacy [style*="display:flex"]{flex-wrap:wrap}.legacy [style*="display:flex"]>*,.legacy .row>*{min-width:0}
+.legacy table{table-layout:fixed;width:100%}.legacy td,.legacy th{overflow-wrap:anywhere}
+.legacy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{border:1px solid rgba(174,190,203,.14);border-radius:12px;padding:12px 14px;background:rgba(8,19,32,.6)}
+.flow b{color:var(--ink)}
+.warn{border:1px solid rgba(255,107,107,.35);border-radius:12px;padding:14px 16px;background:rgba(255,107,107,.06);color:var(--soft)}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
 </style>
 <!-- FALL_KIT_BEGIN v1 · DO NOT EDIT THIS BLOCK MANUALLY -->
 <script>
@@ -1028,12 +1200,50 @@ footer{margin-top:1.5rem;font-size:.72rem;color:var(--dim);text-align:center;fon
 <!-- FALL_KIT_END v1 -->
 </head>
 <body>
-<div class="wrap">
-  <div class="crest">⚖ Clause 40 · to no one will we delay or deny justice</div>
-  <h1>FallJustice</h1>
-  <p class="sub">Draft a Letter Before Action, on the correct modern statute, on your own machine.</p>
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its checks run, red for what is not saved yet."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Real law, in plain words, on your own device</p>
+    <h1>Write the first letter yourself. <em>On the law a court uses.</em></h1>
+    <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, and it checks every law it cites.</p>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">128 checks · 4 files broken on purpose on every change · point at the crystal</p>
+</header>
 
-  <!-- UNLOCK -->
+<section class="pad" id="receipts">
+  <div class="wrap">
+    <div class="warn reveal" id="not-advice"><p>FallJustice · a self-help drafting tool, <strong>not legal advice and not a solicitor</strong>. It
+  gives no guarantee of any outcome — check every fact before you send. For complex or high-value
+  disputes, take advice from a solicitor or Citizens Advice (citizensadvice.org.uk).</p><p>It will not write "sovereign citizen" / Freeman-on-the-Land arguments — those get real claims struck
+  out. It cites the real modern statute a court actually enforces.</p><p>AES-GCM 256 · your device only · no cloud · no tracking.</p></div>
+    <p class="kline reveal" style="margin-top:22px">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">128</span><span class="was" style="font-size:.42em"> checks</span></div><div class="lab">in 8 test files, including the proof of every deadline date. They run on GitHub's machines on every change.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">that decide what the law says and when a right runs out are broken on purpose on every change. 4 breaks may be left, each with a written reason.</div><a class="src" href="witness.deadline.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Type a passphrase of your own in the box below, and press <b>Open vault</b>. It becomes your key. Nobody can recover it.</li>
+      <li>Pick the letter, or the data request.</li>
+      <li>Tell it what happened, and fill in the names, dates and amount.</li>
+      <li>Press <b>Generate</b>. Read every line, and check every fact, before you send it.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, in your browser</p>
+    <div class="glass"><div class="legacy"><div class="crest">⚖ Clause 40 · to no one will we delay or deny justice</div>
+  <p class="was-h1"><b>FallJustice</b></p>
+  <p class="sub">Draft a Letter Before Action, on the correct modern statute, on your own machine.</p>
+<!-- UNLOCK -->
   <div id="unlock" class="card">
     <h3>Unlock your case vault</h3>
     <p class="scope">Your evidence and letters are encrypted on this device with a master seed only you
@@ -1043,8 +1253,8 @@ footer{margin-top:1.5rem;font-size:.72rem;color:var(--dim);text-align:center;fon
     <button class="gold" onclick="unlock()">Open vault</button>
     <div id="unlock-status"></div>
   </div>
-
-  <div id="app" class="hidden">
+<details class="fold" id="tool-after"><summary>Your workspace, once the vault is open: the letter, the data request, your evidence</summary><div class="legacy">
+<div id="app" class="hidden">
     <!-- MODE -->
     <div class="card" style="display:flex;gap:.5rem;align-items:center">
       <span class="scope" style="border:none;padding:0;flex:1">Choose your tool:</span>
@@ -1164,18 +1374,72 @@ footer{margin-top:1.5rem;font-size:.72rem;color:var(--dim);text-align:center;fon
       <button class="ghost" onclick="exportVault()">Export encrypted backup</button>
       <button class="danger" onclick="lockVault()">Lock</button>
     </div>
+  </div></div></details></div></div>
   </div>
-</div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">You tell it what happened. <b>It writes the letter on the right law.</b></h2>
+    <ol class="flow reveal">
+      <li><b>1. Your story.</b> You say what happened, in your own words. An optional local helper can sort your words into the form. It adds nothing of its own.</li>
+      <li><b>2. The right law.</b> It picks the current law for your kind of dispute, such as the Consumer Rights Act 2015. It refuses made-up legal arguments that courts throw out.</li>
+      <li><b>3. Checked citations.</b> Every law the letter cites is checked against a table checked by hand. Anything it cannot vouch for is marked.</li>
+      <li><b>4. The dates.</b> It works out the deadline, and moves it to the next working day when it falls on a weekend or holiday.</li>
+      <li><b>5. Your copy.</b> Your evidence and letters stay locked on your device. Export a locked backup when you want one.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Small files, one job each. <b>The ones that decide the law are broken on purpose to test them.</b></h2>
+    <div class="stack reveal"><div class="srow" title="lba.mjs"><div class="d">01</div><div class="nm"><b>The letter</b><span>writes the Letter Before Action on the real modern statute, and refuses made-up law</span><span class="tag cy">22 checks · broken on purpose on every change</span></div></div><div class="srow" title="cite.mjs"><div class="d">02</div><div class="nm"><b>The citation check</b><span>checks every law a letter cites against a table checked by hand</span><span class="tag cy">7 checks · broken on purpose on every change</span></div></div><div class="srow" title="deadline.mjs"><div class="d">03</div><div class="nm"><b>The deadlines</b><span>works out the date a right runs out, moved to the next working day</span><span class="tag cy">55 checks · broken on purpose on every change</span></div></div><div class="srow" title="dsar.mjs"><div class="d">04</div><div class="nm"><b>The data request</b><span>writes a request for the personal data an organisation holds on you</span><span class="tag cy">17 checks</span></div></div><div class="srow" title="evidence.mjs"><div class="d">05</div><div class="nm"><b>The evidence</b><span>keeps your files and notes in order, locked, with a fingerprint each</span><span class="tag cy">8 checks</span></div></div><div class="srow" title="precedents.mjs"><div class="d">06</div><div class="nm"><b>The cases</b><span>real decided cases and laws in force, each checked against a public source</span><span class="tag cy">7 checks</span></div></div><div class="srow" title="genome/cell.mjs"><div class="d">07</div><div class="nm"><b>The birth check</b><span>lets the estate check this tool before it is given work</span><span class="tag cy">6 checks · broken on purpose on every change</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">People who want to stand up for their rights. <b>And the people who help them.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Someone owed money or a refund</b><p>Write a proper first letter yourself, on the right law, before you think of court.</p></div><div class="act reveal"><b>Someone who wants their data</b><p>Write a request for the personal data an organisation holds on you, with its deadline worked out.</p></div><div class="act reveal"><b>An advice service</b><p>A first draft your client can bring, built on real law, that you check rather than start from nothing.</p></div><div class="act reveal"><b>A small business</b><p>Chase a debt with a letter that follows the steps a court expects.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>It is not legal advice and it is not a solicitor. It does not promise any outcome.</p>
+      <p>It covers a few kinds of dispute under the law of England and Wales. It is not a general legal tool.</p>
+      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>A letter is only as good as the facts you give it. Check every fact before you send it.</p>
+      <p>If you forget your passphrase, your saved work cannot be opened. Nobody can reset it.</p>
+      <p>For a complex or high-value dispute, take advice from a solicitor or Citizens Advice.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>Your story, your evidence and your letters stay on your device, locked. Nothing is uploaded.</p>
+      <p>The optional AI helper in the corner only contacts a provider if you give it your own key for that provider.</p>
+      <p>The code is open under the MIT licence. It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. The tool itself, its scripts and its code were not changed. Its warning is now at the top.</p>
+      <p>The page now explains what it is, how it works, and its limits, which the old page did not.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>This page was rebuilt to the house standard on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p></div></details>
+  </div>
+</section>
 
 <footer>
-  FallJustice · a self-help drafting tool, <strong>not legal advice and not a solicitor</strong>. It
-  gives no guarantee of any outcome — check every fact before you send. For complex or high-value
-  disputes, take advice from a solicitor or Citizens Advice (citizensadvice.org.uk).<br>
-  It will not write "sovereign citizen" / Freeman-on-the-Land arguments — those get real claims struck
-  out. It cites the real modern statute a court actually enforces.<br>
-  AES-GCM 256 · your device only · no cloud · no tracking.
+  <div class="wrap frow">
+    <div><div class="brand">FallJustice</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> To no one will we delay or deny justice.<br><span>›</span> Not legal advice. Check every fact.</div>
+  </div>
 </footer>
-
+</main>
 <script type="module">
 import { assembleLBA, detectPseudoLaw, smallClaimsBand, SCOPE_NOTICE } from './lba.mjs';
 import { buildDSAR, deadlineTracker, escalation } from './dsar.mjs';
@@ -1368,5 +1632,6 @@ function dl(text, name, mime) { const a = document.createElement('a'); a.href = 
 function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
 function fileToB64(file) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); }); }
 </script>
+<script type="module" src="page/house.mjs"></script>
 </body>
 </html>
