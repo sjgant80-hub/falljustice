@@ -1,0 +1,32 @@
+{
+ "measured": "2026-12-30",
+ "killed": 89,
+ "total": 93,
+ "reviewed": 4,
+ "files": {
+  "cell.mjs": {
+   "killed": 2,
+   "total": 2,
+   "reviewed": 0,
+   "clean": true
+  },
+  "cite.mjs": {
+   "killed": 17,
+   "total": 17,
+   "reviewed": 0,
+   "clean": true
+  },
+  "deadline.mjs": {
+   "killed": 37,
+   "total": 41,
+   "reviewed": 4,
+   "clean": true
+  },
+  "lba.mjs": {
+   "killed": 33,
+   "total": 33,
+   "reviewed": 0,
+   "clean": true
+  }
+ }
+}

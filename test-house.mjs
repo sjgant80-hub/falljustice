@@ -29,9 +29,10 @@ test('house: the tool, its scripts and every id are kept, and no word of the old
   const have = flat(html), lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body'))).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
   assert.deepEqual(lost, []);
 });
-test('house: the gate results are shown as not saved, in gold (waiting), until they are saved', () => {
-  let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
-  assert.match(open, /<span class="wait">0<\/span><\/div><div class="lab">gate results saved in this repository/);
+test('house: the gate results on the page are the saved ones, and what is left is shown', () => {
+  const g = JSON.parse(readFileSync(new URL('./gates.json', import.meta.url), 'utf8')), all = Object.values(g.files);
+  assert.equal(all.reduce((a, f) => a + f.killed, 0), g.killed); assert.equal(all.reduce((a, f) => a + f.total, 0), g.total); assert.equal(g.killed + g.reviewed, g.total);
+  assert.ok(html.includes(`<span class="now">${g.killed}</span>`)); assert.ok(html.includes(`<span class="wait">${g.reviewed}</span>`));
 });
 test('house: the credit line, the supplier and the name Kar are on the page', () => {
   const t = flat(html);

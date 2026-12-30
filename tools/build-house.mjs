@@ -20,6 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8').split('\r\n').join('\n');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CREDIT = 'Powered by the Konomi architecture, created by Thomas Frumkin.';
+const DSI = 'DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.';
 const SUPPLIER = '<a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>';
 
 // ---- the old page, taken apart (nothing is thrown away) ------------------------------------------------------------
@@ -50,10 +51,11 @@ const gated = ['deadline.mjs', 'lba.mjs', 'cite.mjs', 'genome/cell.mjs'];
 for (const f of gated) if (!ci.includes(f.replace('.mjs', '')) ) throw new Error('ci.yml no longer gates ' + f);
 
 const ofN = (a, b, cls) => `<span class="${cls}">${a}</span><span class="was" style="font-size:.42em"> ${b}</span>`;
+const G = JSON.parse(read('gates.json'));   // what the bug-planting gate caught, saved from its run
 const receipts = [
   { n: ofN(testsAll, 'checks', 'now'), lab: `in ${testFiles.length + 1} test files, including the proof of every deadline date. They run on GitHub's machines on every change.`, src: 'package.json', what: 'the test command' },
-  { n: ofN(gated.length, 'files', 'now'), lab: `that decide what the law says and when a right runs out are tested by planting small mistakes in them on every change. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.deadline.baseline.json', what: 'the written reasons' },
-  { n: '<span class="wait">0</span>', lab: 'gate results saved in this repository. The gate is the step that plants those mistakes. It runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
+  { n: `<span class="now">${G.killed}</span><span class="was" style="font-size:.42em"> of ${G.total}</span>`, lab: `mistakes planted in the code were <b>caught by its tests</b>. The other ${G.reviewed} change nothing it does.`, src: 'gates.json', what: 'file by file' },
+  { n: '<span class="now">0</span>', lab: 'servers your letter is sent to. It is written on your own device and stays there.', src: 'index.html', what: 'the page itself' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 
@@ -123,8 +125,9 @@ ${kitBlock}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Real law, in plain words, on your own device</p>
-    <h1>Write the first letter yourself. <em>On the law a court uses.</em></h1>
-    <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, such as the Consumer Rights Act 2015, and it checks every law it cites.</p>
+    <h1>Owed money? <em>Write the legal letter yourself.</em></h1>
+    <p class="lede reveal">Say what happened. You get the letter that comes before court, on real UK law, with the deadline worked out. 129 checks stand behind it and it never leaves your device.</p>
+    <div class="cta"><a class="btn primary" href="#start">Write my letter</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">${testsAll} checks · ${gated.length} files tested by planting mistakes · move your pointer over the crystal</p>
 </header>
@@ -180,6 +183,7 @@ ${workspace}</div></details></div></div>
     <p class="kline reveal">How it is built</p>
     <h2 class="claim reveal">Small files, one job each. <b>The ones that decide the law are tested by planting mistakes in them.</b></h2>
     <div class="stack reveal">${rowsHtml}</div>
+    <p class="cap" style="margin-top:16px">${CREDIT} ${DSI}</p>
   </div>
 </section>
 
@@ -198,8 +202,9 @@ ${workspace}</div></details></div></div>
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It is not legal advice and it is not a solicitor. It does not promise any outcome.</p>
       <p>It covers a few kinds of dispute under the law of England and Wales. It is not a general legal tool.</p>
-      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+      <p>It runs on every change on GitHub's machines.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>The gate planted ${G.total} mistakes in ${gated.length} files and caught ${G.killed}. The other <span class="wait">${G.reviewed}</span> change nothing it does. Each reason is written in <a href="witness.deadline.baseline.json">the record</a>.</p>
       <p>A letter is only as good as the facts you give it. Check every fact before you send it.</p>
       <p>If you forget your passphrase, your saved work cannot be opened. Nobody can reset it.</p>
       <p>For a complex or high-value dispute, take advice from a solicitor or Citizens Advice.</p></div></details>
@@ -218,7 +223,7 @@ ${workspace}</div></details></div></div>
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">FallJustice</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}</div></div>
+    <div><div class="brand">FallJustice</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}<br>${DSI}</div></div>
     <div class="taglist"><span>›</span> To no one will we delay or deny justice.<br><span>›</span> Not legal advice. Check every fact.</div>
   </div>
 </footer>

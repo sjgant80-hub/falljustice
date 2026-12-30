@@ -1,13 +1,11 @@
 // page/house.mjs — the house layer: the crystal. It loads after the vault's own scripts and changes nothing they do.
-// Its faces are this build's parts, as the page lists them: cyan for each file whose tests run on every change, red
-// for the one thing not saved yet (the gate's results).
+// Its faces are this build's parts, as the page lists them: cyan for each file whose tests run on every change.
 import CRYSTAL from '../vendor/house/crystal.js';
 import { reveal, light, bindScroll } from '../vendor/house/house.js';
 
 const $ = (id) => document.getElementById(id);
 const faces = [], labels = [];
 for (const r of document.querySelectorAll('#built .srow')) { faces.push(true); labels.push(r.querySelector('b').textContent + ' · ' + r.querySelector('.tag').textContent); }
-faces.push('wait'); labels.push('the gate’s results are not saved in this repository yet · kept in gold');
 const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
 if (crystal) {
   crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] === 'wait' ? 2 : faces[i % faces.length] ? 1 : 3)));

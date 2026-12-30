@@ -1208,8 +1208,9 @@ ul.walk li{margin:.4em 0}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Real law, in plain words, on your own device</p>
-    <h1>Write the first letter yourself. <em>On the law a court uses.</em></h1>
-    <p class="lede reveal">FallJustice helps you write a Letter Before Action, the letter you send before going to court. It can also write a request for your personal data. It uses real, current law, such as the Consumer Rights Act 2015, and it checks every law it cites.</p>
+    <h1>Owed money? <em>Write the legal letter yourself.</em></h1>
+    <p class="lede reveal">Say what happened. You get the letter that comes before court, on real UK law, with the deadline worked out. 129 checks stand behind it and it never leaves your device.</p>
+    <div class="cta"><a class="btn primary" href="#start">Write my letter</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">129 checks · 4 files tested by planting mistakes · move your pointer over the crystal</p>
 </header>
@@ -1222,7 +1223,7 @@ ul.walk li{margin:.4em 0}
   out. It cites the real modern statute a court actually enforces.</p><p>AES-GCM 256 · your device only · no cloud · no tracking.</p></div>
     <p class="kline reveal" style="margin-top:22px">Measured, not claimed</p>
     <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
-    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">129</span><span class="was" style="font-size:.42em"> checks</span></div><div class="lab">in 8 test files, including the proof of every deadline date. They run on GitHub's machines on every change.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">4</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">that decide what the law says and when a right runs out are tested by planting small mistakes in them on every change. 4 breaks may be left, each with a written reason.</div><a class="src" href="witness.deadline.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="wait">0</span></div><div class="lab">gate results saved in this repository. The gate is the step that plants those mistakes. It runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">129</span><span class="was" style="font-size:.42em"> checks</span></div><div class="lab">in 8 test files, including the proof of every deadline date. They run on GitHub's machines on every change.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">89</span><span class="was" style="font-size:.42em"> of 93</span></div><div class="lab">mistakes planted in the code were &lt;b&gt;caught by its tests&lt;/b&gt;. The other 4 change nothing it does.</div><a class="src" href="gates.json">receipt: file by file ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0</span></div><div class="lab">servers your letter is sent to. It is written on your own device and stays there.</div><a class="src" href="index.html">receipt: the page itself ↗</a></div></div>
   </div>
 </section>
 
@@ -1399,6 +1400,7 @@ ul.walk li{margin:.4em 0}
     <p class="kline reveal">How it is built</p>
     <h2 class="claim reveal">Small files, one job each. <b>The ones that decide the law are tested by planting mistakes in them.</b></h2>
     <div class="stack reveal"><div class="srow" title="lba.mjs"><div class="d">01</div><div class="nm"><b>The letter</b><span>writes the Letter Before Action on the real modern statute, and refuses made-up law</span><span class="tag cy">22 checks</span><span class="tag">mistakes planted to test it</span></div></div><div class="srow" title="cite.mjs"><div class="d">02</div><div class="nm"><b>The citation check</b><span>checks every law a letter cites against a table checked by hand</span><span class="tag cy">7 checks</span><span class="tag">mistakes planted to test it</span></div></div><div class="srow" title="deadline.mjs"><div class="d">03</div><div class="nm"><b>The deadlines</b><span>works out the date a right runs out, moved to the next working day</span><span class="tag cy">55 checks</span><span class="tag">mistakes planted to test it</span></div></div><div class="srow" title="dsar.mjs"><div class="d">04</div><div class="nm"><b>The data request</b><span>writes a request for the personal data an organisation holds on you</span><span class="tag cy">17 checks</span></div></div><div class="srow" title="evidence.mjs"><div class="d">05</div><div class="nm"><b>The evidence</b><span>keeps your files and notes in order, locked, each with a fingerprint that shows if it is ever changed</span><span class="tag cy">8 checks</span></div></div><div class="srow" title="precedents.mjs"><div class="d">06</div><div class="nm"><b>The cases</b><span>real decided cases and laws in force, each checked against a public source</span><span class="tag cy">7 checks</span></div></div><div class="srow" title="genome/cell.mjs"><div class="d">07</div><div class="nm"><b>The birth check</b><span>lets the estate check this tool does what it says before giving it work</span><span class="tag cy">6 checks</span><span class="tag">mistakes planted to test it</span></div></div></div>
+    <p class="cap" style="margin-top:16px">Powered by the Konomi architecture, created by Thomas Frumkin. DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p>
   </div>
 </section>
 
@@ -1417,8 +1419,9 @@ ul.walk li{margin:.4em 0}
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It is not legal advice and it is not a solicitor. It does not promise any outcome.</p>
       <p>It covers a few kinds of dispute under the law of England and Wales. It is not a general legal tool.</p>
-      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+      <p>It runs on every change on GitHub's machines.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>The gate planted 93 mistakes in 4 files and caught 89. The other <span class="wait">4</span> change nothing it does. Each reason is written in <a href="witness.deadline.baseline.json">the record</a>.</p>
       <p>A letter is only as good as the facts you give it. Check every fact before you send it.</p>
       <p>If you forget your passphrase, your saved work cannot be opened. Nobody can reset it.</p>
       <p>For a complex or high-value dispute, take advice from a solicitor or Citizens Advice.</p></div></details>
@@ -1437,7 +1440,7 @@ ul.walk li{margin:.4em 0}
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">FallJustice</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div><div class="brand">FallJustice</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
     <div class="taglist"><span>›</span> To no one will we delay or deny justice.<br><span>›</span> Not legal advice. Check every fact.</div>
   </div>
 </footer>
